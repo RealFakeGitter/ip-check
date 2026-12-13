@@ -28,16 +28,24 @@ city-level, not an exact address.
 
 ## Building
 
-The app is plain Java + the Android framework, no Gradle and no libraries
-(Leaflet and its CSS for the map are bundled in `assets/`).
+The app is plain Java + the Android framework: no Gradle, no AndroidX, no Kotlin,
+no external libraries (Leaflet and its CSS for the map are bundled in `assets/`).
 
-```sh
-# needs JDK 17, aapt2, d8, apksigner and android.jar
-aapt2 compile --dir res -o build/res.zip
-# ...or use the included simple build script from Buddy's android-app skill
+It builds with the bare SDK tools (`aapt2 link`, `javac --release 8`, `d8`, `apksigner`)
+against `android.jar` for API 36, targeting minSdk 26. A prebuilt, signed APK is
+attached to each [release](https://github.com/RealFakeGitter/ip-check/releases), so you
+can just install that if you only want the app.
+
+## Project layout
+
 ```
-
-A prebuilt, signed APK is attached to each [release](https://github.com/RealFakeGitter/ip-check/releases).
+AndroidManifest.xml                    manifest, permissions, activities
+app.properties                         versionCode / versionName / minSdk
+java/com/buddyapps/ipcheck/MainActivity.java   UI, lookups, verdict
+java/com/buddyapps/ipcheck/MapActivity.java    full-screen map screen
+assets/map.html, leaflet.js, leaflet.css       offline Leaflet map page
+res/drawable/ic_launcher.xml           app icon
+```
 
 ## License
 
